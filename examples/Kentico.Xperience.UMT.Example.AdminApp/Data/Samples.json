@@ -173,6 +173,13 @@
     "channelType": 0
   },
   {
+    "$type": "Channel",
+    "channelDisplayName": "website Channel with prefixed primary language Example",
+    "channelName": "websitechannelPrefixedPrimaryLanguageExample",
+    "channelGUID": "c2f7b0d4-6a1e-4e83-9f25-7b4d0e8a3c61",
+    "channelType": 0
+  },
+  {
     "$type": "EmailChannel",
     "emailChannelGUID": "2c7309ec-1e24-4715-ae6c-8c7efc98a4c5",
     "emailChannelSendingDomain": "emailChannelsample.com",
@@ -189,7 +196,9 @@
     "websiteChannelPrimaryContentLanguageGuid": "f454e93b-5fe9-42a9-b1af-b572234ed9c4",
     "websiteChannelDefaultCookieLevel": 1000,
     "websiteChannelStoreFormerUrls": false,
-    "websiteChannelLanguageRoutingMode": 0
+    "websiteChannelLanguageRoutingMode": 0,
+    "websiteChannelPrefixPrimaryLanguageUrls": null,
+    "websiteChannelEmailMarketingFallbackPageGuid": "6e995319-77e7-475e-9ebb-607bdbf5af9a"
   },
   {
     "$type": "WebSiteChannel",
@@ -200,7 +209,22 @@
     "websiteChannelPrimaryContentLanguageGuid": null,
     "websiteChannelDefaultCookieLevel": 1000,
     "websiteChannelStoreFormerUrls": false,
-    "websiteChannelLanguageRoutingMode": 1
+    "websiteChannelLanguageRoutingMode": 1,
+    "websiteChannelPrefixPrimaryLanguageUrls": null,
+    "websiteChannelEmailMarketingFallbackPageGuid": null
+  },
+  {
+    "$type": "WebSiteChannel",
+    "websiteChannelGUID": "9d3e5a27-1b8c-4f06-a4e2-5c7f9b1d0e38",
+    "websiteChannelChannelGuid": "c2f7b0d4-6a1e-4e83-9f25-7b4d0e8a3c61",
+    "websiteChannelDomain": "websiteprefixedprimarylanguagesample.com",
+    "websiteChannelHomePage": "home",
+    "websiteChannelPrimaryContentLanguageGuid": "f454e93b-5fe9-42a9-b1af-b572234ed9c4",
+    "websiteChannelDefaultCookieLevel": 1000,
+    "websiteChannelStoreFormerUrls": true,
+    "websiteChannelLanguageRoutingMode": 0,
+    "websiteChannelPrefixPrimaryLanguageUrls": true,
+    "websiteChannelEmailMarketingFallbackPageGuid": null
   },
   {
     "$type": "DataClass",

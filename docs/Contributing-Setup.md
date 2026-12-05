@@ -2,6 +2,6 @@
 
 ## Requirements
 
-- .NET SDK >= 8.0.100
+- .NET SDK >= 10.0.100
 
-  - <https://dotnet.microsoft.com/en-us/download/dotnet/8.0>
+  - <https://dotnet.microsoft.com/en-us/download/dotnet/10.0>
