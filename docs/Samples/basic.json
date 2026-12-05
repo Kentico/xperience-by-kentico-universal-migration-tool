@@ -361,6 +361,11 @@
     "contentTypeChannelContentTypeGuid": "06540294-3b56-4cf7-8773-088bb766ac23"
   },
   {
+    "$type": "ContentTypeChannel",
+    "contentTypeChannelChannelGuid": "c2f7b0d4-6a1e-4e83-9f25-7b4d0e8a3c61",
+    "contentTypeChannelContentTypeGuid": "06540294-3b56-4cf7-8773-088bb766ac23"
+  },
+  {
     "$type": "AllowedChildContentType",
     "allowedChildContentTypeParentGuid": "06540294-3b56-4cf7-8773-088bb766ac23",
     "allowedChildContentTypeChildGuid": "06540294-3b56-4cf7-8773-088bb766ac23"
@@ -1813,6 +1818,162 @@
       "pageGuid": "01aa71d6-0c14-41f0-b762-5f436a0b0b4f",
       "parentGuid": "4ea03de4-977e-48aa-9340-babf3d23bafa",
       "treePath": "/simplified-sample/sub-page-8",
+      "itemOrder": null
+    }
+  },
+  {
+    "$type": "ContentItemSimplified",
+    "contentItemGUID": "4b556075-fa38-4db7-bc3d-11c37ddaa884",
+    "contentItemContentFolderGUID": null,
+    "contentItemWorkspaceGUID": null,
+    "isSecured": false,
+    "contentTypeName": "UMT.Article",
+    "name": "PrefixedPrimaryLanguageSample",
+    "isReusable": false,
+    "channelName": "websitechannelPrefixedPrimaryLanguageExample",
+    "languageData": [
+      {
+        "languageName": "en-US",
+        "displayName": "PrefixedPrimaryLanguageSample - en-US",
+        "versionStatus": 2,
+        "isLatest": true,
+        "userGuid": "dbfcc244-2cb9-4934-857f-9d75404c1553",
+        "scheduledPublishWhen": null,
+        "scheduledUnpublishWhen": null,
+        "contentItemData": {
+          "ArticleTitle": "en-US page with prefixed primary language URL",
+          "ArticleText": "This page is served on /en-us/prefixed-sample",
+          "RelatedArticles": null,
+          "RelatedFaq": null
+        },
+        "visualBuilderTemplateConfiguration": {
+          "identifier": "ArticlePageDefaultTemplate"
+        },
+        "visualBuilderWidgets": null
+      },
+      {
+        "languageName": "en-GB",
+        "displayName": "PrefixedPrimaryLanguageSample - en-GB",
+        "versionStatus": 2,
+        "isLatest": true,
+        "userGuid": "dbfcc244-2cb9-4934-857f-9d75404c1553",
+        "scheduledPublishWhen": null,
+        "scheduledUnpublishWhen": null,
+        "contentItemData": {
+          "ArticleTitle": "en-GB page with prefixed primary language URL",
+          "ArticleText": "This page is served on /en-gb/prefixed-sample",
+          "RelatedArticles": null,
+          "RelatedFaq": null
+        },
+        "visualBuilderTemplateConfiguration": {
+          "identifier": "ArticlePageDefaultTemplate"
+        },
+        "visualBuilderWidgets": null
+      }
+    ],
+    "pageData": {
+      "pageUrls": [
+        {
+          "urlPath": "en-us/prefixed-sample",
+          "pathIsDraft": false,
+          "pathIsLatest": true,
+          "languageName": "en-US"
+        },
+        {
+          "urlPath": "en-gb/prefixed-sample",
+          "pathIsDraft": false,
+          "pathIsLatest": true,
+          "languageName": "en-GB"
+        },
+        {
+          "urlPath": "es-cu/prefixed-sample",
+          "pathIsDraft": false,
+          "pathIsLatest": true,
+          "languageName": "es-CU"
+        }
+      ],
+      "pageFormerUrls": null,
+      "pageGuid": "4cece96b-57e3-4753-a017-0381c2f1e48a",
+      "parentGuid": null,
+      "treePath": "/prefixed-sample",
+      "itemOrder": null
+    }
+  },
+  {
+    "$type": "ContentItemSimplified",
+    "contentItemGUID": "ac777bd8-c4fa-4944-9b7b-5af475a0f3a5",
+    "contentItemContentFolderGUID": null,
+    "contentItemWorkspaceGUID": null,
+    "isSecured": false,
+    "contentTypeName": "UMT.Article",
+    "name": "PrefixedPrimaryLanguageSampleSubPage",
+    "isReusable": false,
+    "channelName": "websitechannelPrefixedPrimaryLanguageExample",
+    "languageData": [
+      {
+        "languageName": "en-US",
+        "displayName": "PrefixedPrimaryLanguageSampleSubPage - en-US",
+        "versionStatus": 2,
+        "isLatest": true,
+        "userGuid": "dbfcc244-2cb9-4934-857f-9d75404c1553",
+        "scheduledPublishWhen": null,
+        "scheduledUnpublishWhen": null,
+        "contentItemData": {
+          "ArticleTitle": "en-US page with prefixed primary language URL",
+          "ArticleText": "This page is served on /en-us/prefixed-sample/sub-page",
+          "RelatedArticles": null,
+          "RelatedFaq": null
+        },
+        "visualBuilderTemplateConfiguration": {
+          "identifier": "ArticlePageDefaultTemplate"
+        },
+        "visualBuilderWidgets": null
+      },
+      {
+        "languageName": "en-GB",
+        "displayName": "PrefixedPrimaryLanguageSampleSubPage - en-GB",
+        "versionStatus": 2,
+        "isLatest": true,
+        "userGuid": "dbfcc244-2cb9-4934-857f-9d75404c1553",
+        "scheduledPublishWhen": null,
+        "scheduledUnpublishWhen": null,
+        "contentItemData": {
+          "ArticleTitle": "en-GB page with prefixed primary language URL",
+          "ArticleText": "This page is served on /en-gb/prefixed-sample/sub-page",
+          "RelatedArticles": null,
+          "RelatedFaq": null
+        },
+        "visualBuilderTemplateConfiguration": {
+          "identifier": "ArticlePageDefaultTemplate"
+        },
+        "visualBuilderWidgets": null
+      }
+    ],
+    "pageData": {
+      "pageUrls": [
+        {
+          "urlPath": "en-us/prefixed-sample/sub-page",
+          "pathIsDraft": false,
+          "pathIsLatest": true,
+          "languageName": "en-US"
+        },
+        {
+          "urlPath": "en-gb/prefixed-sample/sub-page",
+          "pathIsDraft": false,
+          "pathIsLatest": true,
+          "languageName": "en-GB"
+        },
+        {
+          "urlPath": "es-cu/prefixed-sample/sub-page",
+          "pathIsDraft": false,
+          "pathIsLatest": true,
+          "languageName": "es-CU"
+        }
+      ],
+      "pageFormerUrls": null,
+      "pageGuid": "30f41a6c-496f-4dbc-844c-7728e49f52f2",
+      "parentGuid": "4cece96b-57e3-4753-a017-0381c2f1e48a",
+      "treePath": "/prefixed-sample/sub-page",
       "itemOrder": null
     }
   },
