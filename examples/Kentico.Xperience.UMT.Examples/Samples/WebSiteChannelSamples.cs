@@ -18,7 +18,25 @@ public static class WebSiteChannelSamples
         WebsiteChannelHomePage = "home",
         WebsiteChannelPrimaryContentLanguageGuid = ContentLanguageSamples.CONTENT_LANGUAGE_ENUS_SAMPLE_GUID,
         WebsiteChannelStoreFormerUrls = false,
-        WebsiteChannelLanguageRoutingMode = WebsiteChannelLanguageRoutingMode.PathPrefix
+        WebsiteChannelLanguageRoutingMode = WebsiteChannelLanguageRoutingMode.PathPrefix,
+        // page of this channel used as email marketing fallback page in read-only mode
+        WebsiteChannelEmailMarketingFallbackPageGuid = ContentItemSamples.SAMPLE_ARTICLE_WEB_PAGE_GUID
+    };
+
+    public static readonly Guid PrefixedPrimaryLanguageWebsiteChannelGuid = new("9D3E5A27-1B8C-4F06-A4E2-5C7F9B1D0E38");
+
+    [Sample("websitechannels.prefixed.sample", "This sample describes how to create a path-prefix routed WebSiteChannel whose primary language URLs also start with the language prefix (e.g. /en-us/...). WebsiteChannelPrefixPrimaryLanguageUrls is set at channel creation and cannot be changed afterwards", "WebSiteChannel Sample with prefixed primary language URLs")]
+    public static WebsiteChannelModel SamplePrefixedPrimaryLanguageWebSiteChannel => new()
+    {
+        WebsiteChannelGUID = PrefixedPrimaryLanguageWebsiteChannelGuid,
+        WebsiteChannelDefaultCookieLevel = CookieLevelConstants.ALL,
+        WebsiteChannelDomain = "websiteprefixedprimarylanguagesample.com",
+        WebsiteChannelChannelGuid = ChannelSamples.PREFIXED_PRIMARY_LANGUAGE_CHANNEL_SAMPLE_GUID,
+        WebsiteChannelHomePage = "home",
+        WebsiteChannelPrimaryContentLanguageGuid = ContentLanguageSamples.CONTENT_LANGUAGE_ENUS_SAMPLE_GUID,
+        WebsiteChannelStoreFormerUrls = true,
+        WebsiteChannelLanguageRoutingMode = WebsiteChannelLanguageRoutingMode.PathPrefix,
+        WebsiteChannelPrefixPrimaryLanguageUrls = true
     };
 
     public static readonly Guid LanguageDomainsWebsiteChannelGuid = new("3A6C4E10-16C1-45D7-88E5-EF6B9C1D24AB");

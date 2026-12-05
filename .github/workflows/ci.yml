@@ -65,6 +65,8 @@ jobs:
 
       - name: Setup .NET
         uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
 
       - name: <XbK> Install kentico templates
         working-directory: ${{ env.UMT_DIR }}
@@ -85,7 +87,7 @@ jobs:
       - name: <XbK> Run kentico dbmanager with license
         working-directory: ${{ env.XBK_DIR }}
         run: |
-          echo ${{ secrets.XPERIENCE_BY_KENTICO_LICENSE }} > ${{ env.LICENSE_FILE }}
+          echo "${{ secrets.XPERIENCE_LICENSE_KEY }}" > ${{ env.LICENSE_FILE }}
           dotnet kentico-xperience-dbmanager -- \
           -s "localhost" \
           -d "pwtest" \
@@ -125,7 +127,7 @@ jobs:
 
       - name: Ensure browser is installed
         working-directory: ${{ env.UMT_DIR }}/tests/Kentico.Xperience.UMT.Tests
-        run: pwsh bin/Debug/net8.0/playwright.ps1 install chromium --with-deps
+        run: pwsh bin/Debug/net10.0/playwright.ps1 install chromium --with-deps
 
       - name: Prepare test.runsettings
         working-directory: ${{ env.UMT_DIR }}
@@ -179,5 +181,5 @@ jobs:
         if: ${{ !cancelled() }}
         with:
           name: playwright-trace
-          path: ${{ env.UMT_DIR }}/tests/Kentico.Xperience.UMT.Tests/bin/Debug/net8.0/playwright-traces/
+          path: ${{ env.UMT_DIR }}/tests/Kentico.Xperience.UMT.Tests/bin/Debug/net10.0/playwright-traces/
           retention-days: 10
