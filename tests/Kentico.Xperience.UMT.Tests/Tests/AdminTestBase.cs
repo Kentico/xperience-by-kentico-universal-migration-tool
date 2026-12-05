@@ -87,6 +87,29 @@ namespace TestAfterMigration.Tests
                 await Page.ClickAsync("button[type='submit']");
             }
             await Debounce();
+
+            AssertAdminAccessible();
+        }
+
+        /// <summary>
+        /// Fails fast with a clear message when the admin UI cannot be used, instead of letting
+        /// every test time out while waiting for dashboard tiles that never appear.
+        /// </summary>
+        private void AssertAdminAccessible()
+        {
+            string path = new Uri(Page.Url).AbsolutePath.TrimEnd('/');
+
+            if (path.EndsWith("/admin/no-license", StringComparison.OrdinalIgnoreCase))
+            {
+                Assert.Fail($"Xperience administration redirected to '{Page.Url}': the instance has no valid license key. " +
+                            "Check that the license key used to create the database is valid for the installed Xperience version and not expired.");
+            }
+
+            if (path.EndsWith("/admin/logon", StringComparison.OrdinalIgnoreCase))
+            {
+                Assert.Fail($"Sign-in to the Xperience administration did not succeed (still on '{Page.Url}'). " +
+                            "Check ADMINISTRATION_USER and ADMINISTRATION_PASSWORD in test.runsettings.");
+            }
         }
 
         /// <summary>

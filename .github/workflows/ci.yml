@@ -87,7 +87,7 @@ jobs:
       - name: <XbK> Run kentico dbmanager with license
         working-directory: ${{ env.XBK_DIR }}
         run: |
-          echo ${{ secrets.XPERIENCE_BY_KENTICO_LICENSE }} > ${{ env.LICENSE_FILE }}
+          echo "${{ secrets.XPERIENCE_LICENSE_KEY }}" > ${{ env.LICENSE_FILE }}
           dotnet kentico-xperience-dbmanager -- \
           -s "localhost" \
           -d "pwtest" \
