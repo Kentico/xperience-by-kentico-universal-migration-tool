@@ -47,6 +47,25 @@ namespace TestAfterMigration.Tests
         }
 
         [Test]
+        public async Task Test00260_Web_Channel_Prefix_Primary_Language_Urls_Was_Migrated()
+        {
+            // channel created with WebsiteChannelPrefixPrimaryLanguageUrls = true
+            await OpenAdminApplication("Channel management");
+            await Page.GetByTestId("table-cell-ChannelDisplayName")
+                .Filter(new LocatorFilterOptions { HasText = "website Channel with prefixed primary language Example" }).ClickAsync();
+            await Page.Debounce();
+            await Assertions.Expect(Page.GetByTestId("language-prefix").Locator("label")).ToHaveClassAsync(new Regex("selected"));
+            await Assertions.Expect(Page.GetByTestId("WebsiteChannelPrefixPrimaryLanguageUrlsCheckbox")).ToBeCheckedAsync();
+
+            // channel created without the property keeps the default (unprefixed primary language URLs)
+            await OpenAdminApplication("Channel management");
+            await Page.GetByTestId("table-cell-ChannelDisplayName")
+                .Filter(new LocatorFilterOptions { HasText = "website Channel Example" }).ClickAsync();
+            await Page.Debounce();
+            await Assertions.Expect(Page.GetByTestId("WebsiteChannelPrefixPrimaryLanguageUrlsCheckbox")).Not.ToBeCheckedAsync();
+        }
+
+        [Test]
         public async Task Test00300_Web_Channel_Has_Page_In_Different_Publish_States()
         {
             await OpenAdminApplication("website Channel Example");
