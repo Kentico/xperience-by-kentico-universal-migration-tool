@@ -321,6 +321,85 @@ public static class ContentItemSimplifiedSamples
                 (ContentLanguageSamples.SampleContentLanguageEnUs.ContentLanguageName!, VersionStatus.Draft, true, new Guid("822231A1-EEA1-4008-B073-F1F76738Cf5C")),
             ]).Apply(x => x.LanguageData.ForEach(ld => ld.ScheduledPublishWhen = new DateTime(2045, 1, 1, 0, 0, 0, 0, 0, DateTimeKind.Utc)));
 
+    public static readonly Guid SamplePrefixedPrimaryLanguagePageContentItemGuid = new("4B556075-FA38-4DB7-BC3D-11C37DDAA884");
+    public static readonly Guid SamplePrefixedPrimaryLanguagePageWebPageItemGuid = new("4CECE96B-57E3-4753-A017-0381C2F1E48A");
+    public static readonly Guid SamplePrefixedPrimaryLanguageSubPageContentItemGuid = new("AC777BD8-C4FA-4944-9B7B-5AF475A0F3A5");
+    public static readonly Guid SamplePrefixedPrimaryLanguageSubPageWebPageItemGuid = new("30F41A6C-496F-4DBC-844C-7728E49F52F2");
+
+    /// <summary>
+    /// Builds URL paths for a page in a website channel with <see cref="WebsiteChannelModel.WebsiteChannelPrefixPrimaryLanguageUrls"/> = true.
+    /// In such channel URL path of every language starts with the language code name - the primary language included (e.g. en-us/about, en-gb/about, es-cu/about).
+    /// Without the primary language prefix, primary language URL path would be just "about".
+    /// UrlPath is stored as provided, without leading slash. One URL is created for every language of the instance, also for languages without created language version.
+    /// </summary>
+    public static List<PageUrlModel> CreatePrefixedPageUrls(string slugPath) =>
+        ContentLanguageSamples.Languages
+            .Select(language => new PageUrlModel
+            {
+                LanguageName = language.ContentLanguageName,
+                UrlPath = $"{language.ContentLanguageName!.ToLowerInvariant()}/{slugPath.Trim('/')}",
+                PathIsDraft = false,
+                PathIsLatest = true
+            })
+            .ToList();
+
+    public static ContentItemSimplifiedModel CreatePrefixedPrimaryLanguageSample(Guid contentItemGuid, Guid pageGuid, Guid? parentGuid, string name, string treePath, string slugPath) => new()
+    {
+        ContentItemGUID = contentItemGuid,
+        Name = name,
+        IsSecured = false,
+        ContentTypeName = DataClassSamples.ArticleClassSample.ClassName,
+        IsReusable = false,
+        // website channel created with WebsiteChannelPrefixPrimaryLanguageUrls = true
+        ChannelName = ChannelSamples.SampleChannelForPrefixedPrimaryLanguageWebSiteChannel.ChannelName,
+        PageData = new()
+        {
+            PageGuid = pageGuid,
+            ParentGuid = parentGuid,
+            TreePath = treePath,
+            PageUrls = CreatePrefixedPageUrls(slugPath)
+        },
+        LanguageData =
+        [
+            .. new[] { ContentLanguageSamples.SampleContentLanguageEnUs, ContentLanguageSamples.SampleContentLanguageEnGb }
+                .Select(language => new ContentItemLanguageData
+                {
+                    LanguageName = language.ContentLanguageName!,
+                    DisplayName = $"{name} - {language.ContentLanguageName}",
+                    VersionStatus = VersionStatus.Published,
+                    UserGuid = UserSamples.SampleAdminGuid,
+                    ContentItemData = new Dictionary<string, object?>
+                    {
+                        ["ArticleTitle"] = $"{language.ContentLanguageName} page with prefixed primary language URL",
+                        ["ArticleText"] = $"This page is served on /{language.ContentLanguageName!.ToLowerInvariant()}/{slugPath.Trim('/')}",
+                        ["RelatedArticles"] = null,
+                        ["RelatedFaq"] = null
+                    },
+                    VisualBuilderTemplateConfiguration = new { Identifier = "ArticlePageDefaultTemplate" },
+                })
+        ]
+    };
+
+    [Sample("ContentItemSimplifiedModel.Sample.PrefixedPrimaryLanguage", "Simplified model for importing webpage into website channel that uses language prefix also for primary language URLs. URL paths of all languages, primary language (en-US) included, start with the language code name, e.g. en-us/prefixed-sample", "Simplified model for webpage with prefixed primary language URL")]
+    public static ContentItemSimplifiedModel SamplePrefixedPrimaryLanguagePageSimplifiedModel =>
+        CreatePrefixedPrimaryLanguageSample(
+            contentItemGuid: SamplePrefixedPrimaryLanguagePageContentItemGuid,
+            pageGuid: SamplePrefixedPrimaryLanguagePageWebPageItemGuid,
+            parentGuid: null,
+            name: "PrefixedPrimaryLanguageSample",
+            treePath: "/prefixed-sample",
+            slugPath: "prefixed-sample");
+
+    [Sample("ContentItemSimplifiedModel.Sample.PrefixedPrimaryLanguageSubPage", "Simplified model for importing webpage with parent into website channel that uses language prefix also for primary language URLs. URL path contains the language prefix followed by full path of the page, e.g. en-us/prefixed-sample/sub-page", "Simplified model for webpage with parent and prefixed primary language URL")]
+    public static ContentItemSimplifiedModel SamplePrefixedPrimaryLanguageSubPageSimplifiedModel =>
+        CreatePrefixedPrimaryLanguageSample(
+            contentItemGuid: SamplePrefixedPrimaryLanguageSubPageContentItemGuid,
+            pageGuid: SamplePrefixedPrimaryLanguageSubPageWebPageItemGuid,
+            parentGuid: SamplePrefixedPrimaryLanguagePageWebPageItemGuid,
+            name: "PrefixedPrimaryLanguageSampleSubPage",
+            treePath: "/prefixed-sample/sub-page",
+            slugPath: "prefixed-sample/sub-page");
+
     [Sample("ContentItemSimplifiedModel.Sample.Faq", "This sample describes how to create content item data inside XbyK", "Simplified model for reusable content item sample")]
     public static ContentItemSimplifiedModel SampleFaqContentItemSimplifiedModel => new()
     {

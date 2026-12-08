@@ -100,7 +100,7 @@
 |Value type|Identifier|Class|Properties type|notes|
 |----------|-----|----------|---------------|-----|
 |`EmailRelatedItem[]`|`Kentico.Administration.EmailSelector`|`EmailSelectorComponent`|`EmailSelectorProperties`||
-|`ObjectRelatedItem[]`||`FormSelectorComponent`|`ObjectSelectorProperties`||
+|`ObjectRelatedItem[]`||`FormSelectorComponent`|`FormSelectorProperties`||
 
 </div>
 <div name="generatedpart_Kentico.Xperience.Admin.Headless.dll">

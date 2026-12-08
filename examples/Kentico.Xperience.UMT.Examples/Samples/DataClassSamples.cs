@@ -162,6 +162,13 @@ public static class DataClassSamples
         ContentTypeChannelContentTypeGuid = ARTICLE_SAMPLE_GUID
     };
 
+    [Sample("contenttypechannel.article.prefixed", "", "Sample of content type assignment to website channel with prefixed primary language URLs")]
+    public static ContentTypeChannelModel ArticleAssignedToPrefixedPrimaryLanguageWebSiteChannel => new()
+    {
+        ContentTypeChannelChannelGuid = ChannelSamples.PREFIXED_PRIMARY_LANGUAGE_CHANNEL_SAMPLE_GUID,
+        ContentTypeChannelContentTypeGuid = ARTICLE_SAMPLE_GUID
+    };
+
     [Sample("allowedchildcontenttype.article", "", "Sample of allowed child content type assignment to another content type")]
     public static AllowedChildContentTypeModel ArticleAllowedAsChildOfArticle => new()
     {

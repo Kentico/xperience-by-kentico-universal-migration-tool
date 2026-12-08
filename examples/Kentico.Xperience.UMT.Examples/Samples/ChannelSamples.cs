@@ -35,4 +35,15 @@ public static class ChannelSamples
         ChannelName = "websitechannelLanguageDomainsExample",
         ChannelType = CMS.ContentEngine.ChannelType.Website
     };
+
+    public static readonly Guid PREFIXED_PRIMARY_LANGUAGE_CHANNEL_SAMPLE_GUID = new("C2F7B0D4-6A1E-4E83-9F25-7B4D0E8A3C61");
+
+    [Sample("websitechannelchannel.prefixed.sample", "This sample describes how to create class inside XbyK to hold Channel data to be used with a WebSiteChannel whose primary language URLs are prefixed", "Channel Sample for WebSite Channel with prefixed primary language URLs")]
+    public static ChannelModel SampleChannelForPrefixedPrimaryLanguageWebSiteChannel => new()
+    {
+        ChannelGUID = PREFIXED_PRIMARY_LANGUAGE_CHANNEL_SAMPLE_GUID,
+        ChannelDisplayName = "website Channel with prefixed primary language Example",
+        ChannelName = "websitechannelPrefixedPrimaryLanguageExample",
+        ChannelType = CMS.ContentEngine.ChannelType.Website
+    };
 }

@@ -16,9 +16,16 @@ public class WebsiteChannelAdapter : GenericInfoAdapter<WebsiteChannelInfo>
 
     protected override void SetValue(WebsiteChannelInfo current, string propertyName, object? value)
     {
-        // When omitting the property on reimport, reflection would coerce it to default (PathPrefix) and reset an existing channel's routing mode
-        if (propertyName == nameof(WebsiteChannelInfo.WebsiteChannelLanguageRoutingMode) && value is null)
+        // When omitting the property on reimport, reflection would coerce it to default (PathPrefix / false) and reset an existing channel's routing mode or primary language prefix
+        if (propertyName is nameof(WebsiteChannelInfo.WebsiteChannelLanguageRoutingMode) or nameof(WebsiteChannelInfo.WebsiteChannelPrefixPrimaryLanguageUrls) && value is null)
         {
+            return;
+        }
+
+        // Info property is non-nullable Guid, reflection would coerce null to Guid.Empty instead of database NULL
+        if (propertyName == nameof(WebsiteChannelInfo.WebsiteChannelEmailMarketingFallbackPageGuid) && value is null)
+        {
+            current.SetValue(propertyName, null);
             return;
         }
 
