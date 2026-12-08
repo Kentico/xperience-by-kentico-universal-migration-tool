@@ -65,12 +65,15 @@ public static class SampleProvider
             ChannelSamples.SampleChannelForEmailChannel,
             ChannelSamples.SampleChannelForWebSiteChannel,
             ChannelSamples.SampleChannelForLanguageDomainsWebSiteChannel,
+            ChannelSamples.SampleChannelForPrefixedPrimaryLanguageWebSiteChannel,
             EmailChannelSamples.SampleEmailChannel,
             WebSiteChannelSamples.SampleWebSiteChannel,
             WebSiteChannelSamples.SampleLanguageDomainsWebSiteChannel,
+            WebSiteChannelSamples.SamplePrefixedPrimaryLanguageWebSiteChannel,
 
             DataClassSamples.ArticleClassSample,
             DataClassSamples.ArticleAssignedToWebSiteChannel,
+            DataClassSamples.ArticleAssignedToPrefixedPrimaryLanguageWebSiteChannel,
             DataClassSamples.ArticleAllowedAsChildOfArticle,
             DataClassSamples.FaqDataClass,
             DataClassSamples.EventDataClass,
@@ -155,6 +158,9 @@ public static class SampleProvider
         sourceData.Add(ContentItemSimplifiedSamples.SampleArticleSubPage6ContentItemSimplifiedModel_InitialDraft);
         sourceData.Add(ContentItemSimplifiedSamples.SampleArticleSubPage7ContentItemSimplifiedModel_Scheduled);
         sourceData.Add(ContentItemSimplifiedSamples.SampleArticleSubPage8ContentItemSimplifiedModel_Published);
+        // pages in website channel with prefixed primary language URLs (en-us/prefixed-sample, en-us/prefixed-sample/sub-page, ...)
+        sourceData.Add(ContentItemSimplifiedSamples.SamplePrefixedPrimaryLanguagePageSimplifiedModel);
+        sourceData.Add(ContentItemSimplifiedSamples.SamplePrefixedPrimaryLanguageSubPageSimplifiedModel);
         sourceData.Add(ContentItemSimplifiedSamples.SampleFaqContentItemSimplifiedModel); // references sample content subfolder
         sourceData.Add(ContentItemSimplifiedSamples.SampleEventContentItemWithAsset);
 

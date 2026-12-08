@@ -14,6 +14,8 @@ Model [discriminator](../UmtModel.md#discriminator): `WebSiteChannel`
 |WebsiteChannelDefaultCookieLevel\*||int?||
 |WebsiteChannelStoreFormerUrls\*||bool?||
 |WebsiteChannelLanguageRoutingMode||CMS.Websites.WebsiteChannelLanguageRoutingMode?||
+|WebsiteChannelPrefixPrimaryLanguageUrls|optional, URL paths of the primary content language also start with the language prefix. Applies only to PathPrefix routing, must not be set for LanguageDomains routing. Set at channel creation and fixed afterwards - on reimport of an existing channel a changed value is ignored with a warning|bool?||
+|WebsiteChannelEmailMarketingFallbackPageGuid|optional, Guid of the web page used as email marketing fallback page in read-only mode. Null or omitted keeps the current value on reimport, Guid.Empty clears it|System.Guid?||
 |[customPropertyName]|custom property defined by created [DataClass](./DataClassModel.md)|.NET type defined by data class field||
 
 <p>*) value is required</p>
@@ -31,7 +33,8 @@ This sample describes how to create class inside XbyK to hold WebSiteChannel lan
   "websiteChannelPrimaryContentLanguageGuid": "f454e93b-5fe9-42a9-b1af-b572234ed9c4",
   "websiteChannelDefaultCookieLevel": 1000,
   "websiteChannelStoreFormerUrls": false,
-  "websiteChannelLanguageRoutingMode": 0
+  "websiteChannelLanguageRoutingMode": 0,
+  "websiteChannelEmailMarketingFallbackPageGuid": "6e995319-77e7-475e-9ebb-607bdbf5af9a"
 }
 ```
 
@@ -46,5 +49,22 @@ This sample describes how to create a WebSiteChannel that serves each language o
   "websiteChannelDefaultCookieLevel": 1000,
   "websiteChannelStoreFormerUrls": false,
   "websiteChannelLanguageRoutingMode": 1
+}
+```
+
+### WebSiteChannel Sample with prefixed primary language URLs
+This sample describes how to create a path-prefix routed WebSiteChannel whose primary language URLs also start with the language prefix (e.g. /en-us/...). WebsiteChannelPrefixPrimaryLanguageUrls is set at channel creation and cannot be changed afterwards
+```json
+{
+  "$type": "WebSiteChannel",
+  "websiteChannelGUID": "9d3e5a27-1b8c-4f06-a4e2-5c7f9b1d0e38",
+  "websiteChannelChannelGuid": "c2f7b0d4-6a1e-4e83-9f25-7b4d0e8a3c61",
+  "websiteChannelDomain": "websiteprefixedprimarylanguagesample.com",
+  "websiteChannelHomePage": "home",
+  "websiteChannelPrimaryContentLanguageGuid": "f454e93b-5fe9-42a9-b1af-b572234ed9c4",
+  "websiteChannelDefaultCookieLevel": 1000,
+  "websiteChannelStoreFormerUrls": true,
+  "websiteChannelLanguageRoutingMode": 0,
+  "websiteChannelPrefixPrimaryLanguageUrls": true
 }
 ```
