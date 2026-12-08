@@ -1446,14 +1446,14 @@
                 "boolean",
                 "null"
               ],
-              "description": "optional, URL paths of the primary content language also start with the language prefix. Applies only to PathPrefix routing, must not be set for LanguageDomains routing. Set at channel creation and fixed afterwards"
+              "description": "optional, URL paths of the primary content language also start with the language prefix. Applies only to PathPrefix routing, must not be set for LanguageDomains routing. Set at channel creation and fixed afterwards - on reimport of an existing channel a changed value is ignored with a warning"
             },
             "WebsiteChannelEmailMarketingFallbackPageGuid": {
               "type": [
                 "null",
                 "string"
               ],
-              "description": "optional, Guid of the web page used as email marketing fallback page in read-only mode",
+              "description": "optional, Guid of the web page used as email marketing fallback page in read-only mode. Null or omitted keeps the current value on reimport, Guid.Empty clears it",
               "format": "guid"
             }
           }

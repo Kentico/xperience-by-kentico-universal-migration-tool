@@ -56,13 +56,13 @@ public class WebsiteChannelModel : UmtModel, IValidatableObject
     public WebsiteChannelLanguageRoutingMode? WebsiteChannelLanguageRoutingMode { get; set; }
 
     /// <summary>
-    /// optional, URL paths of the primary content language also start with the language prefix. Applies only to PathPrefix routing, must not be set for LanguageDomains routing. Set at channel creation and fixed afterwards
+    /// optional, URL paths of the primary content language also start with the language prefix. Applies only to PathPrefix routing, must not be set for LanguageDomains routing. Set at channel creation and fixed afterwards - on reimport of an existing channel a changed value is ignored with a warning
     /// </summary>
     [Map]
     public bool? WebsiteChannelPrefixPrimaryLanguageUrls { get; set; }
 
     /// <summary>
-    /// optional, Guid of the web page used as email marketing fallback page in read-only mode
+    /// optional, Guid of the web page used as email marketing fallback page in read-only mode. Null or omitted keeps the current value on reimport, Guid.Empty clears it
     /// </summary>
     [Map]
     public Guid? WebsiteChannelEmailMarketingFallbackPageGuid { get; set; }

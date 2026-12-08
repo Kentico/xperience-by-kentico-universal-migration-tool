@@ -14,8 +14,8 @@ Model [discriminator](../UmtModel.md#discriminator): `WebSiteChannel`
 |WebsiteChannelDefaultCookieLevel\*||int?||
 |WebsiteChannelStoreFormerUrls\*||bool?||
 |WebsiteChannelLanguageRoutingMode||CMS.Websites.WebsiteChannelLanguageRoutingMode?||
-|WebsiteChannelPrefixPrimaryLanguageUrls|optional, URL paths of the primary content language also start with the language prefix. Applies only to PathPrefix routing, must not be set for LanguageDomains routing. Set at channel creation and fixed afterwards|bool?||
-|WebsiteChannelEmailMarketingFallbackPageGuid|optional, Guid of the web page used as email marketing fallback page in read-only mode|System.Guid?||
+|WebsiteChannelPrefixPrimaryLanguageUrls|optional, URL paths of the primary content language also start with the language prefix. Applies only to PathPrefix routing, must not be set for LanguageDomains routing. Set at channel creation and fixed afterwards - on reimport of an existing channel a changed value is ignored with a warning|bool?||
+|WebsiteChannelEmailMarketingFallbackPageGuid|optional, Guid of the web page used as email marketing fallback page in read-only mode. Null or omitted keeps the current value on reimport, Guid.Empty clears it|System.Guid?||
 |[customPropertyName]|custom property defined by created [DataClass](./DataClassModel.md)|.NET type defined by data class field||
 
 <p>*) value is required</p>

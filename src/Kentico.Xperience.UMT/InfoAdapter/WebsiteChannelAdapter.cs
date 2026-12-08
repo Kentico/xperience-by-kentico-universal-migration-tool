@@ -22,11 +22,30 @@ public class WebsiteChannelAdapter : GenericInfoAdapter<WebsiteChannelInfo>
             return;
         }
 
-        // Info property is non-nullable Guid, reflection would coerce null to Guid.Empty instead of database NULL
-        if (propertyName == nameof(WebsiteChannelInfo.WebsiteChannelEmailMarketingFallbackPageGuid) && value is null)
+        // The primary language prefix is fixed after channel creation (the admin UI and Management API expose it as read-only).
+        // Changing the flag alone would not migrate the channel's page URL paths, leaving its routing inconsistent.
+        if (propertyName == nameof(WebsiteChannelInfo.WebsiteChannelPrefixPrimaryLanguageUrls)
+            && current.WebsiteChannelID > 0
+            && value is bool prefixPrimaryLanguageUrls && prefixPrimaryLanguageUrls != current.WebsiteChannelPrefixPrimaryLanguageUrls)
         {
-            current.SetValue(propertyName, null);
+            Logger.LogWarning("Cannot change {Property} of existing website channel '{Channel}' - the setting is fixed at channel creation. Keeping value '{Value}'", propertyName, current.WebsiteChannelGUID, current.WebsiteChannelPrefixPrimaryLanguageUrls);
             return;
+        }
+
+        if (propertyName == nameof(WebsiteChannelInfo.WebsiteChannelEmailMarketingFallbackPageGuid))
+        {
+            // Omitting the property on reimport keeps the existing fallback page; base reflection set would coerce null for the non-nullable Guid info property to Guid.Empty
+            if (value is null)
+            {
+                return;
+            }
+
+            // Guid.Empty explicitly clears the fallback page (stored as database NULL)
+            if (value is Guid guid && guid == Guid.Empty)
+            {
+                current.SetValue(propertyName, null);
+                return;
+            }
         }
 
         base.SetValue(current, propertyName, value);
