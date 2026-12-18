@@ -101,6 +101,20 @@ namespace TestAfterMigration.Tests
             await Debounce();
         }
 
+        /// <summary>
+        /// Opens the application of a website channel. Website channels don't have their own dashboard tiles,
+        /// they are listed in the "Website channels" application.
+        /// </summary>
+        /// <param name="channelDisplayName">The display name of the website channel</param>
+        protected async Task OpenWebsiteChannelApplication(string channelDisplayName)
+        {
+            await OpenAdminApplication("Website channels");
+            await Page.GetByTestId("table-cell-ChannelDisplayName")
+                .GetByText(channelDisplayName, new LocatorGetByTextOptions { Exact = true })
+                .ClickAsync();
+            await Debounce();
+        }
+
         protected async Task SelectInAdminFormDropDown(string inputTestID, string[] itemTestIDs)
         {
             await Page.GetByTestId(inputTestID).ClickAsync();
@@ -128,23 +142,52 @@ namespace TestAfterMigration.Tests
 
         protected async Task<IEnumerable<PageTreeItem>> GetPageTreeItemsFlat(bool rootOnly = false) => (await GetPageTreeItems(rootOnly)).SelectMany(x => new PageTreeItem[] { x }.Concat(x.Children));
 
+        /// <remarks>
+        /// The page tree is rendered flat: all tree items are siblings and the hierarchy is expressed only by their aria-level.
+        /// Children of a node are the items following it with a level one higher, up to the next item with the same or lower level.
+        /// </remarks>
         private async Task<IEnumerable<PageTreeItem>> GetTreeNodeChildren(ILocator parentNode, bool rootOnly, bool isChannelRoot)
         {
             var children = new List<PageTreeItem>();
             var expand = parentNode.GetByTestId("tree-item-expand");
             bool scanSubChildren = !isChannelRoot && !rootOnly && await expand.IsVisibleAsync();
 
-            if (scanSubChildren)
+            if (!isChannelRoot && !scanSubChildren)
             {
-                await expand.ClickAsync();
-                await parentNode.GetByRole(AriaRole.Treeitem).WaitForVisible();
+                return children;
             }
 
-            foreach (var childLocator in await parentNode.GetByRole(AriaRole.Treeitem).AllAsync())
+            string parentNodeID = (await parentNode.GetAttributeAsync("data-testid-nodeid"))!;
+            int parentLevel = int.Parse((await parentNode.GetAttributeAsync("aria-level"))!);
+
+            if (scanSubChildren && await parentNode.GetAttributeAsync("aria-expanded") != "true")
             {
-                var item = new PageTreeItem(parentNode.Page, (await childLocator.GetAttributeAsync("data-testid-nodeid"))!);
-                await item.LoadInfo();
-                children.Add(item);
+                await expand.ClickAsync();
+                await Page.Locator($"[data-testid-nodeid=\"{parentNodeID}\"] + [role='treeitem'][aria-level='{parentLevel + 1}']").WaitForVisible();
+                await Debounce();
+            }
+
+            bool parentFound = false;
+            foreach (var treeItem in await Page.GetByRole(AriaRole.Treeitem).AllAsync())
+            {
+                string nodeID = (await treeItem.GetAttributeAsync("data-testid-nodeid"))!;
+                if (!parentFound)
+                {
+                    parentFound = nodeID == parentNodeID;
+                    continue;
+                }
+
+                int level = int.Parse((await treeItem.GetAttributeAsync("aria-level"))!);
+                if (level <= parentLevel)
+                {
+                    break;
+                }
+                if (level == parentLevel + 1)
+                {
+                    var item = new PageTreeItem(Page, nodeID);
+                    await item.LoadInfo();
+                    children.Add(item);
+                }
             }
 
             foreach (var child in children)

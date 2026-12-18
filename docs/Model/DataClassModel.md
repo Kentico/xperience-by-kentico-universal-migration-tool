@@ -9,7 +9,6 @@ Model represents XbyK DataClassInfo
 |ClassName\*|Class unique codename|string?||
 |ClassShortName||string?||
 |ClassTableName|SQL Table name|string?||
-|ClassShowTemplateSelection||bool?||
 |ClassLastModified\*|last modification performed through API / UI|System.DateTime?||
 |ClassGUID\*|UniqueId of DataClass|System.Guid?|[UniqueId](../UmtModel.md#UniqueId)|
 |ClassContactMapping||string?||

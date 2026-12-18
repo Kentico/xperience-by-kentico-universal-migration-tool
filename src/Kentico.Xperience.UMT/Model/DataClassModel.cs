@@ -61,9 +61,6 @@ public class DataClassModel : UmtModel
     [Map]
     public string? ClassTableName { get; set; }
 
-    [Map]
-    public bool? ClassShowTemplateSelection { get; set; }
-
     /// <summary>
     /// last modification performed through API / UI
     /// </summary>

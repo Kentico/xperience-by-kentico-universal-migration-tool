@@ -523,12 +523,6 @@
               ],
               "description": "SQL Table name"
             },
-            "ClassShowTemplateSelection": {
-              "type": [
-                "boolean",
-                "null"
-              ]
-            },
             "ClassLastModified": {
               "type": "string",
               "description": "last modification performed through API / UI",
