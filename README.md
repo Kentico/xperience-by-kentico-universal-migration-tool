@@ -18,6 +18,7 @@ The Xperience by Kentico: Universal Migration Tool (UMT) is an open-source set o
 
 | Xperience Version | Library Version |
 | ----------------- | --------------- |
+| 32.0.2            | >= 5.0.0        |
 | 31.11.0           | >= 4.6.0        |
 | 31.9.2            | >= 4.5.1        |
 | 31.9.0            | >= 4.5.0        |
@@ -47,7 +48,7 @@ The Xperience by Kentico: Universal Migration Tool (UMT) is an open-source set o
 
 ## Dependencies
 
-- [.NET 8+ SDK](https://dotnet.microsoft.com/en-us/download/dotnet/8.0)
+- [.NET 10+ SDK](https://dotnet.microsoft.com/en-us/download/dotnet/10.0)
 - [Xperience by Kentico](https://docs.kentico.com/changelog)
 
 ## Package Installation

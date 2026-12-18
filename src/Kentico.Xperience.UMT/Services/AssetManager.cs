@@ -78,7 +78,8 @@ internal class AssetManager(
 
                     if (isImage && (dimensions.imageWidth is null || dimensions.imageHeight is null))
                     {
-                        imageInfoRetrieverService.TryGetImageDimensions(byteSource.Data, out dimensions);
+                        using var imageStream = new MemoryStream(byteSource.Data);
+                        imageInfoRetrieverService.TryGetImageDimensions(imageStream, assetSource.InferExtension(), out dimensions);
                     }
 
                     assetMetadata = new ContentItemAssetMetadata
@@ -143,7 +144,8 @@ internal class AssetManager(
 
                     if (isImage && (dimensions.imageWidth is null || dimensions.imageHeight is null))
                     {
-                        imageInfoRetrieverService.TryGetImageDimensions(data, out dimensions);
+                        using var imageStream = new MemoryStream(data);
+                        imageInfoRetrieverService.TryGetImageDimensions(imageStream, assetSource.InferExtension(), out dimensions);
                     }
 
                     assetMetadata = new ContentItemAssetMetadata
